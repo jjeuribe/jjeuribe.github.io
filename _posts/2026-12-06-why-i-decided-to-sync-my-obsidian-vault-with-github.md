@@ -361,9 +361,9 @@ Notice that `git add --renormalize .` doesn't modify your previous commits or re
 
 ### The `.editorconfig` File
 
-While `.gitattributes` helps Git keep line endings consistent across all your devices, the  `.editorconfig` file will help your code editor maintain consistent formatting when creating or editing files.
+From time to time, I also like to work on my notes using _VS Code_ and other editors that support _EditorConfig_.
 
-In my case, I use VS Code an other editors that support _EditorConfig_, so I like to include a `.editorconfig` file at the root of my vault with the following settings:
+To keep formatting consistency across different editors, I include an `.editorconfig` file at the root of my vault with the following settings:
 
 ```text
 # Stops EditorConfig from looking for configuration files in parent directories.
@@ -375,8 +375,8 @@ root = true
 charset = utf-8
 # Use spaces instead of tabs for indentation
 indent_style = space
-# Use two spaces per indentation level
-indent_size = 2
+# Use four spaces per indentation level
+indent_size = 4
 # Remove spaces and tabs at the end of lines
 trim_trailing_whitespace = true
 # Use Unix-style line endings (LF)
@@ -390,7 +390,12 @@ insert_final_newline = true
 trim_trailing_whitespace = false
 ```
 
-This way, whenever I create a new configuration file or edit an existing one, I can be sure it's saved according to these conventions
+So, what does this actually do for me?
+
+1. While _editing_ a note or a configuration file, only settings like `charset = utf-8`, `indent_style = space`, and `indent_size = 4` are applied automatically to the file I'm working on.
+2. When _saving_ a note or a configuration file, only rules like `end_of_line = lf`, `insert_final_newline = true`, and `trim_trailing_whitespace = false` are applied automatically.
+
+This way, my notes and configuration files follow the same formatting rules, regardless of which supported editor I use at the moment.
 
 One last thing, notice that `.editorconfig` and `.gitattributes` both define _LF_ line endings. That's intentional! They complement each other: `.editorconfig` tells compatible editors how to save files, while `.gitattributes` tells Git how to handle line endings when staging and checking out files and changes.
 
